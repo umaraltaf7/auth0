@@ -1,0 +1,562 @@
+/*
+ * CodeSamples.css
+ * Theme: Black background with adjusted dark elements and independent scrolling.
+ */
+
+/* -------------------- APPLICATION WRAPPER (Black BG) -------------------- */
+.sectioncodesamples-app-wrapper {
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    overflow: hidden; 
+    
+    background-color: #000000; 
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* -------------------- MAIN CONTAINER FOR FLEX LAYOUT -------------------- */
+.sectioncodesamples-container {
+    display: flex;
+    height: 100%; 
+}
+
+/* -------------------- LEFT SECTION (SIDEBAR) STYLES (UNCHANGED) -------------------- */
+.sectioncodesamples-sidebar {
+    width: 280px;
+    background-color: #111111; 
+    padding: 20px;
+    box-sizing: border-box;
+    border-right: 1px solid #3a3a3a; 
+    flex-shrink: 0; 
+    
+    overflow-y: auto; 
+    scrollbar-color: #3a3a3a #111111;
+    scrollbar-width: thin;
+}
+
+.sidebar-section {
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+
+.sidebar-section h3 {
+    font-size: 13px;
+    color: #a0a0a0;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-search-bar {
+    width: 100%;
+    background-color: #222222;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 15px;
+    box-sizing: border-box;
+    padding: 12px 15px;
+}
+
+.sidebar-section label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 500; 
+}
+
+/* Custom Checkbox Styling */
+.sidebar-section input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #555555;
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sidebar-section input[type="checkbox"]:checked {
+    background-color: #6a1b9a; 
+    border-color: #6a1b9a;
+}
+
+.sidebar-section input[type="checkbox"]:checked::after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* -------------------- RIGHT SECTION (CONTENT) STYLES -------------------- */
+.sectioncodesamples-content {
+    flex-grow: 1;
+    padding: 40px;
+    
+    overflow-y: auto; 
+    scrollbar-color: #3a3a3a #000000;
+    scrollbar-width: thin;
+}
+
+.content-title {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+    font-weight: 700; 
+}
+
+.content-subtitle {
+    font-size: 18px;
+    color: #a0a0a0;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.browse-section h3 {
+    font-size: 13px;
+    color: #a0a0a0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.type-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.type-button {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    border: 1px solid #444444;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.type-button:hover {
+    background-color: #2a2a2a;
+}
+
+.type-button.active {
+    background-color: #6a1b9a; 
+    border-color: #6a1b9a;
+    color: white;
+}
+
+/* Card Styles */
+.code-sample-card {
+    display: flex;
+    align-items: center;
+    background-color: #151515;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #333333;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.code-sample-card:hover {
+    background-color: #202020;
+    border-color: #6a1b9a;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #333333; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+    position: relative; /* Needed for absolute positioning of overlays */
+}
+
+.card-icon img {
+    width: 40px; 
+    height: 40px;
+    object-fit: contain;
+}
+
+/* -------------------- CUSTOM ICON STYLES (FOR MULTI-LANGUAGE ICONS) -------------------- */
+
+/* Generic Wrapper for multi-icon stacking */
+.dotnet-wrapper, .django-wrapper, .express-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* .NET/C# Icon Styling */
+.card-icon.dotnet-icon-lg {
+    background-color: #673AB7; /* Dark Purple background for .NET/C# group */
+}
+.dotnet-wrapper > img:first-child { /* .NET logo */
+    width: 45px;
+    height: 45px;
+}
+.csharp-overlay {
+    position: absolute;
+    width: 20px !important;
+    height: 20px !important;
+    bottom: -3px; 
+    right: -3px; 
+    background-color: #151515; /* Same as card background to frame it */
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* Django/Python Icon Styling */
+.card-icon.django-icon {
+    background-color: #256658; /* Dark Green background for Django/Python group */
+}
+.django-wrapper > img:first-child { /* Django logo */
+    width: 45px;
+    height: 45px;
+}
+.python-overlay {
+    position: absolute;
+    width: 20px !important;
+    height: 20px !important;
+    bottom: -3px; 
+    right: -3px; 
+    background-color: #151515; 
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* Express.js Icon Styling */
+.card-icon.express-icon {
+    background-color: #795548; /* Dark Brown background for Express/JS/TS group */
+}
+.express-wrapper > img:first-child { /* JS logo */
+    width: 45px;
+    height: 45px;
+}
+.typescript-overlay {
+    position: absolute;
+    width: 20px !important;
+    height: 20px !important;
+    bottom: -3px; 
+    right: -3px; 
+    background-color: #151515; 
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* -------------------- CHOOSE YOUR STACK BANNER (UNCHANGED) -------------------- */
+.choose-stack-banner {
+    padding: 30px; 
+    border-radius: 12px;
+    margin-top: 40px; 
+    margin-bottom: 20px; 
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+    text-align: center;
+}
+
+.banner-title {
+    color: white;
+    font-size: 28px; 
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.banner-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.stack-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.logo-item {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.logo-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.logo-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* -------------------- NEW "READY TO SECURE YOUR APPS?" CARD STYLES -------------------- */
+.ready-to-secure-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2f2f3e; /* Darker background from image */
+    padding: 25px 30px; /* Adjusted padding */
+    border-radius: 12px;
+    margin-top: 40px; /* Spacing from previous content */
+    border: 1px solid #4a4a5e; /* Subtle border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Soft shadow */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 20px; /* Gap between details and buttons */
+}
+
+.ready-to-secure-details {
+    flex: 1; /* Take up available space */
+    min-width: 300px; /* Ensure details don't get too small */
+}
+
+.ready-to-secure-title {
+    font-size: 22px; /* Larger title font */
+    color: #f0f0f0;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ready-to-secure-subtitle {
+    font-size: 15px;
+    color: #b0b0c0; /* Lighter grey for subtitle */
+    line-height: 1.5;
+}
+
+.ready-to-secure-buttons {
+    display: flex;
+    gap: 15px; /* Space between buttons */
+    flex-shrink: 0; /* Prevent buttons from shrinking */
+}
+
+.start-building-button, .pricing-button {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.start-building-button {
+    background-color: #ffffff; /* White background */
+    color: #3f3f4e; /* Dark text */
+    border: 1px solid #ffffff;
+}
+
+.start-building-button:hover {
+    background-color: #e0e0e0;
+}
+
+.pricing-button {
+    background-color: #6a5acd; /* Purple background */
+    color: #ffffff; /* White text */
+    border: 1px solid #6a5acd;
+}
+
+.pricing-button:hover {
+    background-color: #5a4ac0;
+}
+
+/* -------------------- RESPONSIVE DESIGN -------------------- */
+
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+    .sectioncodesamples-sidebar {
+        width: 240px;
+    }
+
+    .sectioncodesamples-content {
+        padding: 30px;
+    }
+
+    .code-sample-card {
+        padding: 16px;
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        margin-right: 16px;
+    }
+
+    .card-icon img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .content-title {
+        font-size: 32px;
+    }
+
+    .content-subtitle {
+        font-size: 16px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .sectioncodesamples-container {
+        flex-direction: column;
+    }
+
+    .sectioncodesamples-sidebar {
+        width: 100%;
+        max-height: 300px;
+        border-right: none;
+        border-bottom: 1px solid #3a3a3a;
+        padding: 15px;
+    }
+
+    .sectioncodesamples-content {
+        padding: 20px;
+    }
+
+    .code-sample-card {
+        padding: 14px;
+        max-width: 100%;
+    }
+
+    .card-icon {
+        width: 45px;
+        height: 45px;
+        margin-right: 14px;
+    }
+
+    .card-icon img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .content-title {
+        font-size: 28px;
+    }
+
+    .content-subtitle {
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    .type-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .type-button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+    .sectioncodesamples-sidebar {
+        padding: 12px;
+        max-height: 250px;
+    }
+
+    .sectioncodesamples-content {
+        padding: 15px;
+    }
+
+    .code-sample-card {
+        padding: 12px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+
+    .card-icon img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .content-title {
+        font-size: 24px;
+    }
+
+    .content-subtitle {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .type-buttons {
+        justify-content: center;
+    }
+
+    .type-button {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .banner-title {
+        font-size: 24px;
+    }
+
+    .banner-subtitle {
+        font-size: 14px;
+    }
+
+    .ready-to-secure-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .ready-to-secure-details {
+        min-width: auto;
+    }
+
+    .ready-to-secure-title {
+        font-size: 20px;
+    }
+
+    .ready-to-secure-subtitle {
+        font-size: 14px;
+    }
+
+    .ready-to-secure-buttons {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .start-building-button, .pricing-button {
+        flex: 1;
+        max-width: 150px;
+    }
+}

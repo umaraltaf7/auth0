@@ -1,0 +1,470 @@
+/* ==================================== */
+/* 1. Component Scoping and Local Variables */
+/* ==================================== */
+
+/* 🎯 SCOPING: Define variables and apply styles ONLY to elements within this class */
+.header-two-page {
+    /* Local CSS Variables (Custom Properties) */
+    --auth0-primary: #EB5424;
+    --auth0-dark-bg: #14161C;
+    --auth0-header-bg: #14161C;
+    --auth0-link-default: #d1d4d8;
+    --auth0-link-hover: #ffffff;
+    --auth0-text-light: #f5f5f7;
+    --auth0-text-secondary: #a9adb4;
+    --auth0-border: #383a42;
+    --auth0-shadow: rgba(0, 0, 0, 0.4);
+
+    position: relative;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* ==================================== */
+/* 2. Header and Layout */
+/* ==================================== */
+.header-two-page .h2-main-header {
+    background-color: var(--auth0-header-bg);
+    border-bottom: 1px solid var(--auth0-border);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-two-page .h2-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ==================================== */
+/* 3. Logo and Auth Icons */
+/* ==================================== */
+.header-two-page .h2-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--auth0-text-light);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.header-two-page .h2-logo-text {
+    margin-left: 8px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.header-two-page .h2-logo-strong {
+    color: var(--auth0-primary);
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.header-two-page .auth-icon {
+    color: var(--auth0-primary);
+}
+
+/* ==================================== */
+/* 4. Main Navigation Links (Desktop) */
+/* ==================================== */
+.header-two-page .h2-nav-links {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.header-two-page .h2-nav-item {
+    position: relative;
+    padding: 0 15px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--auth0-link-default);
+    transition: color 0.15s ease;
+}
+
+.header-two-page .h2-nav-item:hover {
+    color: var(--auth0-link-hover);
+}
+
+.header-two-page .h2-nav-item .arrow {
+    margin-left: 4px;
+    font-size: 0.7em;
+    transform: translateY(-1px);
+    transition: transform 0.1s;
+}
+
+.header-two-page .h2-nav-item:hover .active-underline,
+.header-two-page .h2-nav-item.active-link .active-underline {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--auth0-primary);
+}
+
+/* ==================================== */
+/* 5. Auth Buttons */
+/* ==================================== */
+.header-two-page .h2-auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-two-page .h2-login-btn,
+.header-two-page .h2-signup-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.header-two-page .h2-login-btn {
+    background-color: transparent;
+    color: var(--auth0-link-default);
+    border: 1px solid transparent;
+}
+
+.header-two-page .h2-login-btn:hover {
+    color: var(--auth0-link-hover);
+    border-color: var(--auth0-border);
+}
+
+.header-two-page .h2-signup-btn {
+    background-color: var(--auth0-primary);
+    color: var(--auth0-text-light);
+}
+
+.header-two-page .h2-signup-btn:hover {
+    background-color: #d8451f;
+}
+
+/* ==================================== */
+/* 6. Mega Menu Container (Desktop View) */
+/* ==================================== */
+.header-two-page .mega-menu-container {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: var(--auth0-header-bg);
+    border-bottom: 1px solid var(--auth0-border);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    pointer-events: none;
+    box-shadow: 0 5px 10px var(--auth0-shadow);
+    z-index: 990;
+}
+
+.header-two-page .mega-menu-container.visible {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.header-two-page .h2-menu-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 30px;
+    position: relative;
+}
+
+.header-two-page .h2-mega-menu {
+    min-height: 200px;
+    width: 100%;
+    display: block;
+    color: var(--auth0-text-light);
+}
+
+.header-two-page .h2-menu-title {
+    color: var(--auth0-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Grid Layouts and Item Styling */
+.header-two-page .docs-content .docs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.header-two-page .resources-content {
+    display: flex;
+    gap: 40px;
+}
+.header-two-page .resource-left {
+    flex: 2;
+}
+.header-two-page .developer-tools {
+    flex: 1;
+    border-left: 1px solid var(--auth0-border);
+    padding-left: 40px;
+}
+.header-two-page .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.header-two-page .h2-tool-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.header-two-page .h2-tool-info strong {
+    font-size: 1rem;
+    font-weight: 600;
+}
+.header-two-page .h2-tool-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-two-page .community-content {
+    display: flex;
+    gap: 40px;
+}
+.header-two-page .community-left {
+    flex: 2;
+}
+.header-two-page .featured-event {
+    flex: 1;
+    border-left: 1px solid var(--auth0-border);
+    padding-left: 40px;
+}
+.header-two-page .community-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.header-two-page .h2-event-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.header-two-page .h2-event-image {
+    height: 100px;
+    background-color: var(--auth0-primary);
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.header-two-page .get-started-content .h2-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.header-two-page .h2-grid-item, .header-two-page .h2-resource-item, .header-two-page .h2-community-item, .header-two-page .h2-get-started-item, .header-two-page .h2-tool-item {
+    display: block;
+    text-decoration: none;
+    color: var(--auth0-text-light);
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.header-two-page .h2-grid-item:hover, .header-two-page .h2-resource-item:hover, .header-two-page .h2-community-item:hover, .header-two-page .h2-get-started-item:hover, .header-two-page .h2-tool-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-two-page .h2-grid-item strong, .header-two-page .h2-resource-item strong, .header-two-page .h2-community-item strong {
+    display: block;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.header-two-page .h2-grid-item p, .header-two-page .h2-resource-item p, .header-two-page .h2-community-item p, .header-two-page .h2-tool-info p {
+    font-size: 0.85rem;
+    color: var(--auth0-text-secondary);
+    line-height: 1.3;
+}
+
+.header-two-page .h2-get-started-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 15px 10px;
+}
+
+.header-two-page .h2-get-started-item .get-started-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* ==================================== */
+/* 7. Hamburger Menu Toggle */
+/* ==================================== */
+.header-two-page .h2-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--auth0-link-default);
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-left: 15px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* ==================================== */
+/* 8. Responsive / Mobile Styles (Scoped) */
+/* ==================================== */
+@media (max-width: 768px) {
+    .header-two-page .h2-menu-toggle {
+        display: block;
+    }
+
+    .header-two-page .h2-nav-links {
+        display: none;
+    }
+
+    .header-two-page .h2-nav-links.mobile-visible {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #000000; /* Solid black background for hamburger dropdown */
+        border-top: 1px solid var(--auth0-border);
+        box-shadow: 0 5px 10px var(--auth0-shadow);
+        z-index: 999;
+    }
+
+    .header-two-page .h2-nav-item {
+        width: 100%;
+        height: auto;
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        cursor: pointer;
+        background-color: #000000; /* Solid black background for each menu item */
+    }
+    
+    .header-two-page .h2-nav-item:last-child {
+        border-bottom: none;
+    }
+
+    .header-two-page .h2-nav-item > span {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        color: var(--auth0-link-default);
+    }
+    .header-two-page .h2-nav-item.active-link > span {
+        color: var(--auth0-primary);
+    }
+
+    .header-two-page .active-underline {
+        display: none !important; 
+    }
+    .header-two-page .mega-menu-container {
+        display: none !important;
+    }
+
+    /* --- Inline Mobile Submenu Content --- */
+    .header-two-page .h2-mobile-submenu-content {
+        padding-top: 15px;
+        width: 100%;
+        background-color: #000000; /* Solid black background for all submenu sections */
+    }
+
+    .header-two-page .h2-mobile-submenu-content a {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: var(--auth0-text-light);
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        transition: background-color 0.15s ease;
+        background-color: #000000; /* Solid black background for submenu links */
+    }
+
+    .header-two-page .h2-mobile-submenu-content a:last-child {
+        border-bottom: none;
+    }
+
+    .header-two-page .h2-mobile-submenu-content a strong {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .header-two-page .h2-mobile-submenu-content a p {
+        font-size: 0.75rem;
+        color: var(--auth0-text-secondary);
+        line-height: 1.2;
+    }
+
+    .header-two-page .h2-mobile-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        background-color: #000000; /* Solid black background for mobile grid sections */
+    }
+    .header-two-page .resources-content, .header-two-page .community-content {
+        flex-direction: column;
+        gap: 0;
+        background-color: #000000; /* Solid black background for content sections */
+    }
+    .header-two-page .community-left, .header-two-page .resource-left {
+        background-color: #000000; /* Solid black background for left sections */
+    }
+    .header-two-page .featured-event {
+        background-color: #000000; /* Solid black background for featured event */
+    }
+    
+    .header-two-page .h2-get-started-item {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+    }
+    .header-two-page .h2-get-started-item .get-started-icon {
+        font-size: 1.5rem;
+        margin-right: 10px;
+    }
+}
+
+/* Ensure the toggle is hidden on desktop by scoping its display rule */
+@media (min-width: 769px) {
+    .header-two-page .h2-menu-toggle {
+        display: none;
+    }
+}
+
+/* Hide Sign Up button on very small phones by scoping its display rule */
+@media (max-width: 480px) {
+    .header-two-page .h2-signup-btn {
+        display: none;
+    }
+}

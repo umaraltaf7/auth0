@@ -1,0 +1,248 @@
+/* OurLatestContentSection.css - OUR LATEST CONTENT ONLY */
+
+/* Top-level scope container for local CSS isolation */
+.our-latest-content-section {
+    background-color: #202029; /* Dark background matching the image */
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding: 60px 0 100px 0;
+}
+
+/* Base style for wrapper/content width */
+.our-latest-content-section .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 40px;
+}
+
+.our-latest-content-section .content-main-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #b8b9ba;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* ---------------------------------- */
+/* LATEST CONTENT CARDS */
+/* ---------------------------------- */
+
+.our-latest-content-section .content-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.our-latest-content-section .content-card-item {
+    background-color: #292a34;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.our-latest-content-section .content-card-item:hover {
+    transform: translateY(-5px);
+}
+
+.our-latest-content-section .content-card-image-container {
+    height: 150px; /* Fixed height for the visual area */
+    position: relative;
+    overflow: hidden;
+}
+
+.our-latest-content-section .content-card-visual {
+    width: 100%;
+    height: 100%;
+    /* Background properties are now set via inline style in JS for specific URLs */
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    flex-direction: column;
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.our-latest-content-section .content-card-type-label {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    align-self: flex-end; /* Align to top right */
+}
+
+.our-latest-content-section .content-card-info {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.our-latest-content-section .content-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+}
+
+.our-latest-content-section .content-card-description {
+    font-size: 0.9rem;
+    color: #b8b9ba;
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------- */
+/* NEWSLETTER SIGNUP AREA */
+/* ---------------------------------- */
+
+.our-latest-content-section .newsletter-signup-area {
+    background-color: transparent; /* Seamless with background */
+    padding: 40px 0;
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Align form inputs to the bottom of the text */
+    border-top: 1px solid #3b3b44; /* Separator line */
+}
+
+.our-latest-content-section .signup-text-block {
+    flex-basis: 50%;
+}
+
+.our-latest-content-section .signup-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+}
+
+.our-latest-content-section .signup-subtitle {
+    font-size: 1rem;
+    color: #b8b9ba;
+    margin: 0;
+}
+
+.our-latest-content-section .signup-form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-basis: 50%; 
+    justify-content: flex-end;
+}
+
+.our-latest-content-section .form-field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.our-latest-content-section .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #b8b9ba;
+    margin-bottom: 5px;
+}
+
+.our-latest-content-section .form-input {
+    background-color: #292a34;
+    border: 1px solid #3b3b44;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 1rem;
+    min-width: 250px;
+    box-sizing: border-box;
+}
+
+.our-latest-content-section .form-select {
+    appearance: none; /* Remove default arrow */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23b8b9ba" d="M4.516 7.548L9.93 13.064l5.414-5.516z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.our-latest-content-section .form-register-button {
+    background-color: #5d3596; /* Purple color */
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.our-latest-content-section .form-register-button:hover {
+    background-color: #7a46c1;
+}
+
+/* ---------------------------------- */
+/* RESPONSIVE DESIGN */
+/* ---------------------------------- */
+
+@media (max-width: 1100px) {
+    .our-latest-content-section .content-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1050px) {
+     .our-latest-content-section .form-input {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 900px) {
+    .our-latest-content-section .newsletter-signup-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    
+    .our-latest-content-section .signup-form {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+    
+    .our-latest-content-section .form-field-group {
+        width: 100%;
+    }
+    
+    .our-latest-content-section .form-input,
+    .our-latest-content-section .form-register-button {
+        min-width: 100%;
+    }
+    
+    .our-latest-content-section .signup-text-block, 
+    .our-latest-content-section .signup-form {
+        flex-basis: 100%;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .our-latest-content-section .content-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .our-latest-content-section .content-wrapper {
+        padding: 0 20px;
+    }
+    .our-latest-content-section .signup-title {
+        font-size: 1.5rem;
+    }
+}

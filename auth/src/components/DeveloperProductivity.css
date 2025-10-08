@@ -1,0 +1,249 @@
+/* DeveloperProductivitySections.css - DEVELOPER PRODUCTIVITY ONLY */
+
+/* Top-level scope container */
+.developer-productivity-page {
+    background-color: #202029;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Separator line above Developer Productivity section */
+.developer-productivity-page .productivity-separator-line {
+    width: 100%;
+    height: 1px;
+    background-color: #3b3b44;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Base style for wrapper/content width - Match BelowHero2 sizing */
+.developer-productivity-page .productivity-section-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 40px;
+}
+
+.developer-productivity-page .productivity-subsection-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b8b9ba; 
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* ============================================== */
+/* DEVELOPER PRODUCTIVITY SECTION STYLES */
+/* ============================================== */
+
+.developer-productivity-page .productivity-tools-section {
+    padding: 100px 0;
+}
+
+.developer-productivity-page .productivity-main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #fefefe;
+}
+
+.developer-productivity-page .productivity-content-container {
+    display: flex;
+    gap: 30px;
+}
+
+.developer-productivity-page .productivity-tools-block {
+    flex-basis: 75%; 
+    background-color: #292a34;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.developer-productivity-page .productivity-integrations-block {
+    flex-basis: 25%; 
+    background-color: #292a34;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Tool Grid */
+.developer-productivity-page .productivity-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 40px;
+}
+
+.developer-productivity-page .productivity-tool-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.developer-productivity-page .productivity-tool-icon-container {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.developer-productivity-page .productivity-tool-icon {
+    width: 100%;
+    height: 100%;
+    /* REMOVED: filter: invert(1) - assuming the uploaded files are already the correct color */
+}
+
+.developer-productivity-page .productivity-tool-title-link {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.developer-productivity-page .productivity-tool-description {
+    font-size: 0.85rem;
+    color: #b8b9ba;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Integrations List */
+.developer-productivity-page .productivity-integrations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.developer-productivity-page .productivity-integration-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.developer-productivity-page .productivity-integration-icon {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #a78bfa; 
+    flex-shrink: 0;
+    width: 25px;
+    text-align: center;
+}
+
+.developer-productivity-page .productivity-integration-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.developer-productivity-page .productivity-integration-description {
+    font-size: 0.85rem;
+    color: #b8b9ba;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Language Block */
+.developer-productivity-page .productivity-language-block {
+    margin-top: 80px;
+}
+
+.developer-productivity-page .language-section-title {
+    margin-bottom: 25px;
+}
+
+/* IMPORTANT: Ensure flex and overflow-x: auto is set for horizontal scroll */
+.developer-productivity-page .productivity-language-grid {
+    display: flex;
+    gap: 40px;
+    justify-content: flex-start;
+    overflow-x: auto; 
+    padding-bottom: 10px; 
+    /* Hide scrollbar for aesthetics, but keep functionality */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+}
+.developer-productivity-page .productivity-language-grid::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+
+.developer-productivity-page .productivity-language-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 80px; 
+    flex-shrink: 0; 
+}
+
+.developer-productivity-page .productivity-language-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.developer-productivity-page .productivity-language-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.developer-productivity-page .productivity-language-type {
+    font-size: 0.75rem;
+    color: #a78bfa;
+    margin: 0;
+}
+
+.developer-productivity-page .productivity-language-arrows {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-start;
+}
+
+.developer-productivity-page .productivity-arrow-btn {
+    background: none;
+    border: 1px solid #3b3b44;
+    color: #b8b9ba;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.developer-productivity-page .productivity-arrow-btn:hover {
+    background-color: #292a34;
+    color: #ffffff;
+}
+
+
+/* ============================================== */
+/* RESPONSIVE ADJUSTMENTS */
+/* ============================================== */
+
+@media (max-width: 1050px) {
+    .developer-productivity-page .productivity-tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 992px) {
+    /* Stacking Developer Tools and Integrations */
+    .developer-productivity-page .productivity-content-container {
+        flex-direction: column;
+    }
+    .developer-productivity-page .productivity-tools-block, 
+    .developer-productivity-page .productivity-integrations-block {
+        flex-basis: 100%;
+    }
+    .developer-productivity-page .productivity-tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+     /* Further stacking for Developer Tools */
+    .developer-productivity-page .productivity-tools-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,270 @@
+/* Hero2.css - EXACT MATCH TO IMAGES */
+
+/* Hero2 specific CSS variables - scoped to avoid conflicts */
+.developer-center-page .hero-section {
+    /* CSS Variables scoped to hero section */
+    --hero-bg-dark: #3c3d47;
+    --hero-text-light: #ffffff;
+    --hero-text-secondary: #b8b9ba;
+    --hero-card-bg: #c8c9d1;
+    --hero-text-dark: #2d2e33;
+    --hero-link-color: #4a4a4a;
+    --hero-border-radius: 16px;
+    
+    background-color: var(--hero-bg-dark);
+    position: relative;
+    padding: 100px 40px 80px;
+    overflow: hidden;
+    min-height: 100vh;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+/* Background Colorful Lines - BOTTOM POSITIONED WAVY LINES */
+.developer-center-page .hero-background-effects {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    z-index: 1;
+    background: 
+        /* Horizontal wavy colorful lines at bottom */
+        linear-gradient(90deg, 
+            transparent 0%, 
+            rgba(255, 0, 150, 0.6) 10%, 
+            rgba(255, 100, 0, 0.6) 20%, 
+            rgba(255, 0, 150, 0.6) 30%, 
+            rgba(0, 255, 255, 0.6) 40%, 
+            rgba(150, 0, 255, 0.6) 50%, 
+            rgba(255, 0, 150, 0.6) 60%, 
+            rgba(255, 100, 0, 0.6) 70%, 
+            rgba(0, 255, 255, 0.6) 80%, 
+            rgba(150, 0, 255, 0.6) 90%, 
+            transparent 100%
+        );
+    
+    /* Wavy line patterns */
+    background-image: 
+        repeating-linear-gradient(0deg, 
+            transparent, 
+            transparent 8px, 
+            rgba(255, 0, 150, 0.3) 10px, 
+            rgba(255, 0, 150, 0.3) 12px,
+            transparent 14px,
+            transparent 22px,
+            rgba(0, 255, 255, 0.3) 24px,
+            rgba(0, 255, 255, 0.3) 26px,
+            transparent 28px,
+            transparent 36px,
+            rgba(255, 100, 0, 0.3) 38px,
+            rgba(255, 100, 0, 0.3) 40px
+        );
+    
+    /* Create wavy effect */
+    clip-path: polygon(0 60%, 10% 50%, 20% 55%, 30% 45%, 40% 50%, 50% 40%, 60% 45%, 70% 35%, 80% 40%, 90% 30%, 100% 35%, 100% 100%, 0% 100%);
+    
+    animation: flowingLines 20s ease-in-out infinite;
+}
+
+@keyframes flowingLines {
+    0%, 100% { 
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+        opacity: 0.7;
+    }
+    25% { 
+        transform: translateX(15px) translateY(-10px) rotate(2deg) scale(1.05);
+        opacity: 0.9;
+    }
+    50% { 
+        transform: translateX(-10px) translateY(15px) rotate(-2deg) scale(0.95);
+        opacity: 0.8;
+    }
+    75% { 
+        transform: translateX(8px) translateY(-12px) rotate(1.5deg) scale(1.02);
+        opacity: 1;
+    }
+}
+
+.developer-center-page .hero-content-wrapper {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: 10;
+    position: relative;
+    gap: 40px;
+    height: 100%;
+    padding: 0 40px;
+}
+
+/* Developer Center Text - LEFT CORNER */
+.developer-center-page .developer-center-text {
+    color: var(--hero-text-light);
+    flex-basis: 20%;
+    max-width: 300px;
+    flex-shrink: 0;
+    text-align: left;
+    margin-left: 0;
+}
+
+.developer-center-page .developer-center-text h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 0.9;
+    margin-bottom: 50px;
+    color: var(--hero-text-light);
+    margin-right: 100px;
+}
+
+.developer-center-page .developer-center-text p {
+    font-size: 1rem;
+    color: var(--hero-text-secondary);
+    line-height: 1.6;
+    max-width: 400px;
+}
+
+/* -------------------------------------- */
+/* Carousel and Card Styling - FULL WIDTH */
+/* -------------------------------------- */
+.developer-center-page .carousel-container {
+    flex-basis: 55%;
+    max-width: none;
+    flex-shrink: 0;
+    flex-grow: 1;
+}
+
+.developer-center-page .carousel-card-visible {
+    height: 339px;
+    position: relative;
+}
+
+.developer-center-page .hero-card {
+    background-color: var(--hero-card-bg);
+    color: var(--hero-text-dark);
+    border-radius: var(--hero-border-radius);
+    padding: 24px;
+    display: flex;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    gap: 24px;
+}
+
+/* Card Image Containers - Clean Design */
+.developer-center-page .card-image-container {
+    flex-basis: 45%;
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Background image set via inline style in JS */
+}
+
+/* Card Text Content - Clean Design */
+.developer-center-page .card-text-content {
+    flex-basis: 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.developer-center-page .card-text-content h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--hero-text-dark);
+    line-height: 1.3;
+}
+
+.developer-center-page .card-text-content p {
+    font-size: 0.9rem;
+    color: #5a5a5a;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.developer-center-page .learn-more-link {
+    color: var(--hero-link-color);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s;
+    margin-top: auto;
+}
+
+.developer-center-page .learn-more-link:hover {
+    color: #333;
+}
+
+
+/* -------------------------------------- */
+/* Carousel Navigation - EXACT MATCH TO IMAGES */
+/* -------------------------------------- */
+.developer-center-page .carousel-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    gap: 16px;
+}
+
+.developer-center-page .nav-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.developer-center-page .nav-arrows button {
+    background: transparent;
+    border: 1px solid var(--hero-text-secondary);
+    border-radius: 50%;
+    color: var(--hero-text-secondary);
+    font-size: 1rem;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.developer-center-page .nav-arrows button:hover {
+    color: var(--hero-text-light);
+    border-color: var(--hero-text-light);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.developer-center-page .nav-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.developer-center-page .dot {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.developer-center-page .dot.active {
+    width: 32px;
+    background-color: var(--hero-text-light);
+}

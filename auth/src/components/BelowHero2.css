@@ -1,0 +1,371 @@
+/* BelowHero2Cards.css - SCOPED FOR ISOLATION and hero2 NAMING */
+
+/* Define the master scope for isolation */
+.hero2-cards-section-scope {
+    /* Set the dark background color */
+    background-color: #202029; 
+}
+
+.hero2-cards-section-scope .hero2-section-wrapper {
+    padding: 80px 40px; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 500px; 
+}
+
+.hero2-cards-section-scope .hero2-cards-container {
+    display: flex;
+    gap: 25px; 
+    max-width: 1200px; 
+    width: 100%; 
+    justify-content: center; 
+}
+
+.hero2-cards-section-scope .hero2-card-item {
+    background-color: #292a34; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); 
+    flex: 1; 
+    min-width: 300px; 
+    max-width: 380px; 
+    display: flex;
+    flex-direction: column; 
+}
+
+/* Card Headers with Gradients */
+.hero2-cards-section-scope .hero2-card-header {
+    padding: 30px; 
+    color: #ffffff; 
+    text-align: left;
+    height: 140px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+
+.hero2-cards-section-scope .hero2-card-header h3 {
+    font-size: 1.5rem; 
+    font-weight: 700;
+    margin-bottom: 8px; 
+    line-height: 1.2; 
+}
+
+.hero2-cards-section-scope .hero2-card-header p {
+    font-size: 0.95rem; 
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85); 
+}
+
+/* Specific Gradient Backgrounds */
+.hero2-cards-section-scope .hero2-gradient-red-purple {
+    background: linear-gradient(135deg, #ff4d4d 0%, #7550E7 100%); 
+}
+
+.hero2-cards-section-scope .hero2-gradient-blue-green {
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%); 
+}
+
+.hero2-cards-section-scope .hero2-gradient-purple-pink {
+    background: linear-gradient(135deg, #9370DB 0%, #FF69B4 100%); 
+}
+
+/* Card Links Section */
+.hero2-cards-section-scope .hero2-card-links-list {
+    padding: 20px 30px; 
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.hero2-cards-section-scope .hero2-card-link {
+    color: #fefefe; 
+    text-decoration: none;
+    padding: 12px 0; 
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: block; 
+    transition: color 0.2s ease, background-color 0.2s ease;
+    position: relative;
+}
+
+.hero2-cards-section-scope .hero2-card-link:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.hero2-cards-section-scope .hero2-card-link:hover {
+    color: #a78bfa; /* Lighter purple on hover */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hero2-cards-section-scope .hero2-cards-container {
+        flex-direction: column; 
+        align-items: center; 
+    }
+
+    .hero2-cards-section-scope .hero2-card-item {
+        max-width: 500px; 
+    }
+}
+
+
+/* below three cards  */
+/* DeveloperSections.css - FIXED CONNECT SECTION STYLES AND ADDED SEPARATOR */
+
+/* ============================================== */
+/* 1. SEPARATOR LINE STYLES (REQUIRED FOR VISUAL MATCH) */
+/* ============================================== */
+
+/* Note: Assuming hero2-cards-section-scope is the wrapper for the three cards */
+.hero2-cards-section-scope {
+    background-color: #202029; 
+    /* Ensure no padding at the bottom for the line to sit flush */
+    padding-bottom: 0 !important; 
+}
+
+.hero2-cards-section-scope .hero2-separator-line {
+    width: 100%;
+    height: 1px;
+    background-color: #3b3b44; /* Darker line color to match the image */
+    max-width: 1200px; /* Constrain width to match the content/card area */
+    margin: 0 auto; /* Center the line */
+}
+
+
+/* ============================================== */
+/* 2. CONNECT SECTION STYLES (hero2-connect- prefix) */
+/* ============================================== */
+
+.hero2-connect-section-scope {
+    background-color: #202029; 
+    color: #ffffff; 
+    padding: 100px 40px; 
+    font-family: Arial, sans-serif; 
+}
+
+.hero2-connect-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero2-connect-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #fefefe;
+}
+
+.hero2-connect-subsection-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b8b9ba; 
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* Events and Advocates Container (Main Grid Structure) */
+.hero2-connect-events-advocates-container {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr; 
+    gap: 25px;
+    margin-bottom: 80px;
+}
+
+/* Events Block Styling */
+.hero2-connect-events-block {
+    background-color: #292a34; 
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero2-connect-events-card-content {
+    /* Use flex or grid here to manage the two main content blocks */
+    display: flex;
+    flex-direction: column;
+}
+
+.hero2-connect-events-main-info {
+    display: flex;
+    gap: 30px;
+}
+
+/* Fix for Overlapping Text: Align image and text side-by-side */
+.hero2-connect-event-image-container {
+    flex-shrink: 0;
+}
+
+.hero2-connect-events-list {
+    flex-grow: 1; /* Allow list to take up remaining horizontal space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 5px;
+}
+
+.hero2-connect-event-item {
+    font-size: 0.95rem;
+    color: #fefefe;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Event Image Styling */
+.hero2-connect-event-image {
+    width: 200px; 
+    height: 150px; 
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Event Details (Best of DevDay) - No longer needs complex positioning */
+.hero2-connect-events-details {
+    margin-top: 20px; /* Space between the image/list and the details below */
+}
+
+.hero2-connect-events-card-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.hero2-connect-events-card-subtitle {
+    font-size: 0.9rem;
+    color: #b8b9ba;
+    margin-bottom: 20px;
+}
+
+.hero2-connect-view-more {
+    color: #a78bfa; 
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.hero2-connect-view-more:hover {
+    color: #ffffff;
+}
+
+/* Advocates Block Styling */
+.hero2-connect-advocates-block {
+    background-color: #292a34; 
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.hero2-connect-advocates-list {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; 
+    gap: 15px; 
+}
+
+.hero2-connect-advocate-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Advocate Avatar Styling */
+.hero2-connect-advocate-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0; /* Prevents avatar from shrinking */
+}
+
+.hero2-connect-advocate-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.hero2-connect-advocate-title {
+    font-size: 0.8rem;
+    color: #b8b9ba;
+    margin: 0;
+    line-height: 1.3;
+}
+
+
+/* Community Links Section */
+.hero2-connect-community-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b8b9ba;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    margin-top: 40px;
+}
+
+.hero2-connect-community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+.hero2-connect-community-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.hero2-connect-community-icon {
+    font-size: 1.5rem;
+    color: #a78bfa; 
+    flex-shrink: 0;
+}
+
+.hero2-connect-community-link-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+.hero2-connect-community-link-desc {
+    font-size: 0.9rem;
+    color: #b8b9ba;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    /* Connect section stacking */
+    .hero2-connect-events-advocates-container {
+        grid-template-columns: 1fr; 
+    }
+    
+    .hero2-connect-events-main-info {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero2-connect-events-list {
+        padding-top: 0;
+    }
+
+    .hero2-connect-events-details {
+        padding-left: 0;
+        margin-top: 20px;
+    }
+    
+    .hero2-connect-community-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .hero2-connect-advocates-list {
+        gap: 20px;
+    }
+}
